@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.3] - 2026-12-02
+
+### Changed
+
+- Pins lint-mojo 0.2.3, threads-mojo 0.7.3.
+
 ## [0.4.2] - 2026-11-26
 
 ### Changed
