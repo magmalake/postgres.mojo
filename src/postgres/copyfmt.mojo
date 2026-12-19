@@ -239,7 +239,7 @@ struct CopyEncoder(Movable):
         self._buf = List[UInt8]()
         return out^
 
-    def bytes(ref self) -> Span[UInt8, origin_of(self._buf)]:
+    def bytes(ref self) -> Span[UInt8, origin_of(self._buf[0])]:
         """A read-only view of the currently buffered bytes, without taking
         them."""
         return Span(self._buf)

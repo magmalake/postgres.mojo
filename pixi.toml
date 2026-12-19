@@ -9,18 +9,18 @@ description = "A Mojo PostgreSQL client over libpq via FFI: connections, paramet
 license = "Apache-2.0"
 preview = ["pixi-build"]
 channels = [
-    "https://conda.modular.com/max-nightly",
+    "https://conda.modular.com/max",
     "conda-forge",
 ]
 platforms = ["osx-arm64", "linux-64", "linux-aarch64"]
 
 # One toolchain: the tin, its tests and every consumer use the same Mojo
-# nightly. A precompiled Mojo package (.mojoc) loads only in the compiler
+# release. A precompiled Mojo package (.mojoc) loads only in the compiler
 # version that built it, so the pin is exact here and in [package] below, and
 # it moves across all magmalake tins together. `mojo` rather than just
 # `mojo-compiler`, for the `mojo format` that `format` and `format-check` run.
 [dependencies]
-mojo = "==1.3.0.dev2026120205"
+mojo = "==1.3.0"
 # libpq is what the FFI dlopens ($CONDA_PREFIX/lib/libpq.{so.5,5.dylib}). The
 # conda-forge build links OpenSSL, so `sslmode=require` works out of the box.
 libpq = ">=16,<19"
@@ -37,11 +37,11 @@ psycopg = ">=3.2"
 # concurrency tests hammer it with. Pinned to a pushed revision — a package
 # dependency has to name a published rev, never local HEAD, or a consumer
 # cannot resolve it.
-threads-mojo = { git = "https://github.com/magmalake/threads.mojo", rev = "ab965180c3d6f54c6a371e794b7a782c00fe12d6" }
+threads-mojo = { git = "https://github.com/magmalake/threads.mojo", rev = "2cffce1c2410d50abcb7aa251555fe4a47bfd3b0" }
 # Added by `pixi shelf add lint-mojo`: the linter comes from GitHub as a pixi
 # source dependency pinned at the revision mojoshelf published, and builds
 # the `mojolint` executable into every environment next to mojo-lsp-server.
-lint-mojo = { git = "https://github.com/magmalake/lint.mojo.git", rev = "13fa52fc3a17d0e89939e6fad1dce577c876a5a6" }
+lint-mojo = { git = "https://github.com/magmalake/lint.mojo.git", rev = "2028ef015fef8443c0ff4e23552b5eb4cb52eab1" }
 
 [tasks]
 # Server-free: config rendering, SQLSTATE parsing, the text-format codec, the
@@ -77,10 +77,10 @@ format-check = { cmd = "mojo format src tests examples bench && git diff --exit-
 
 # Benchmarks run through the shared harness (magmalake/bench.mojo) and get
 # their own feature, so the tin stays out of the environments that run tests.
-# The package is built with the same pinned nightly as this workspace; a
+# The package is built with the same pinned release as this workspace; a
 # precompiled Mojo package loads only in the compiler version that built it.
 [feature.bench.dependencies]
-bench-mojo = { git = "https://github.com/magmalake/bench.mojo", rev = "d6fdce05c4877c007a2f3aa9b03026d8e6b066e6" }
+bench-mojo = { git = "https://github.com/magmalake/bench.mojo", rev = "47265a84362cfc2027b30a842995994e79ba37ce" }
 
 [feature.bench.tasks]
 bench = "mkdir -p build && mojo build -I src -I $CONDA_PREFIX/lib/mojo bench/bench_postgres.mojo -o build/bench-postgres && sh scripts/with-pg-server.sh ./build/bench-postgres"
@@ -114,16 +114,16 @@ extra-args = ["-I", "$PREFIX/lib/mojo"]
 # pinned to a commit rather than by path, because a published package has to
 # be self-contained.
 [package.host-dependencies]
-mojo-compiler = "==1.3.0.dev2026120205"
-threads-mojo = { git = "https://github.com/magmalake/threads.mojo", rev = "ab965180c3d6f54c6a371e794b7a782c00fe12d6" }
+mojo-compiler = "==1.3.0"
+threads-mojo = { git = "https://github.com/magmalake/threads.mojo", rev = "2cffce1c2410d50abcb7aa251555fe4a47bfd3b0" }
 
 [package.build-dependencies]
-mojo-compiler = "==1.3.0.dev2026120205"
+mojo-compiler = "==1.3.0"
 
 [package.run-dependencies]
-mojo-compiler = "==1.3.0.dev2026120205"
+mojo-compiler = "==1.3.0"
 libpq = ">=16,<19"
-threads-mojo = { git = "https://github.com/magmalake/threads.mojo", rev = "ab965180c3d6f54c6a371e794b7a782c00fe12d6" }
+threads-mojo = { git = "https://github.com/magmalake/threads.mojo", rev = "2cffce1c2410d50abcb7aa251555fe4a47bfd3b0" }
 
 [tool.customs.lints]
 # tests/run_unit.sh builds each unit test on its own; until they share one
