@@ -96,11 +96,14 @@ name = "postgres-mojo"
 version = "0.4.4"
 
 [package.build]
-backend = { name = "pixi-build-mojo", version = "0.*" }
+backend = { name = "pixi-build-mojo", version = "0.3.*" }
 
 [package.build.config.pkg]
 path = "src/postgres"
 name = "postgres"
+# pixi-build-mojo 0.3 ships a library as source by default; keep the
+# precompiled package (.mojoc) that consumers have always installed.
+format = "precompiled"
 # threads-mojo arrives as a .mojopkg in the host prefix; pixi-build-mojo does
 # not add that directory to the import path on its own.
 extra-args = ["-I", "$PREFIX/lib/mojo"]
