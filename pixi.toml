@@ -37,7 +37,7 @@ psycopg = ">=3.2"
 # concurrency tests hammer it with. Pinned to a pushed revision — a package
 # dependency has to name a published rev, never local HEAD, or a consumer
 # cannot resolve it.
-threads-mojo = { git = "https://github.com/magmalake/threads.mojo", rev = "2a243ca26617f414be86ce725c24f1f5d316ffe9" }
+threads-mojo = { git = "https://github.com/magmalake/threads.mojo", rev = "38cbba69da4b22de0996c0bb8acd527a1d74d361" }
 # Added by `pixi shelf add lint-mojo`: the linter comes from GitHub as a pixi
 # source dependency pinned at the revision mojoshelf published, and builds
 # the `mojolint` executable into every environment next to mojo-lsp-server.
@@ -80,7 +80,7 @@ format-check = { cmd = "mojo format src tests examples bench && git diff --exit-
 # The package is built with the same pinned release as this workspace; a
 # precompiled Mojo package loads only in the compiler version that built it.
 [feature.bench.dependencies]
-bench-mojo = { git = "https://github.com/magmalake/bench.mojo", rev = "47265a84362cfc2027b30a842995994e79ba37ce" }
+bench-mojo = { git = "https://github.com/magmalake/bench.mojo", rev = "8f8e7a2c4cfdb898e2ff6cb433dcd1b2abe733ee" }
 
 [feature.bench.tasks]
 bench = "mkdir -p build && mojo build -I src -I $CONDA_PREFIX/lib/mojo bench/bench_postgres.mojo -o build/bench-postgres && sh scripts/with-pg-server.sh ./build/bench-postgres"
@@ -96,11 +96,14 @@ name = "postgres-mojo"
 version = "0.4.4"
 
 [package.build]
-backend = { name = "pixi-build-mojo", version = "0.*" }
+backend = { name = "pixi-build-mojo", version = "0.3.*" }
 
 [package.build.config.pkg]
 path = "src/postgres"
 name = "postgres"
+# pixi-build-mojo 0.3 ships a library as source by default; keep the
+# precompiled package (.mojoc) that consumers have always installed.
+format = "precompiled"
 # threads-mojo arrives as a .mojopkg in the host prefix; pixi-build-mojo does
 # not add that directory to the import path on its own.
 extra-args = ["-I", "$PREFIX/lib/mojo"]
@@ -115,7 +118,7 @@ extra-args = ["-I", "$PREFIX/lib/mojo"]
 # be self-contained.
 [package.host-dependencies]
 mojo-compiler = "==1.3.0"
-threads-mojo = { git = "https://github.com/magmalake/threads.mojo", rev = "2a243ca26617f414be86ce725c24f1f5d316ffe9" }
+threads-mojo = { git = "https://github.com/magmalake/threads.mojo", rev = "38cbba69da4b22de0996c0bb8acd527a1d74d361" }
 
 [package.build-dependencies]
 mojo-compiler = "==1.3.0"
@@ -123,7 +126,7 @@ mojo-compiler = "==1.3.0"
 [package.run-dependencies]
 mojo-compiler = "==1.3.0"
 libpq = ">=16,<19"
-threads-mojo = { git = "https://github.com/magmalake/threads.mojo", rev = "2a243ca26617f414be86ce725c24f1f5d316ffe9" }
+threads-mojo = { git = "https://github.com/magmalake/threads.mojo", rev = "38cbba69da4b22de0996c0bb8acd527a1d74d361" }
 
 [tool.customs.lints]
 # tests/run_unit.sh builds each unit test on its own; until they share one

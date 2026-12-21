@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Builds with pixi-build-mojo 0.3, pinned to `0.3.*`. The package stays a
+  precompiled `.mojoc` (`pkg.format = "precompiled"`); 0.3 would otherwise
+  ship the sources as a noarch package and reject `pkg.extra-args`.
+- Pins threads-mojo 0.7.5 and bench.mojo 8f8e7a2.
+
 ## [0.4.4] - 2026-12-19
 
 ### Changed
