@@ -589,7 +589,7 @@ def decode_date(s: StringSpan) raises -> Int32:
     if end != s.byte_length():
         raise Error(String("postgres.text: invalid date text: '", s, "'"))
     var days = _days_from_civil(parsed[0], parsed[1], parsed[2])
-    if days < Int64(Int32.MIN) or days > Int64(Int32.MAX):
+    if days < Int64(Int32.min) or days > Int64(Int32.max):
         raise Error(String("postgres.text: date out of range: '", s, "'"))
     return Int32(days)
 

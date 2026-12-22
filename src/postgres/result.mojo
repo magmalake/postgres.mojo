@@ -846,7 +846,7 @@ struct Result(Iterable, Movable, Sized):
 
     var _res: PGresultPtr
     """The owned ``PGresult *``; cleared in `Result.__deinit__`."""
-    var _pq: Pointer[LibpqFFI, MutUntrackedOrigin]
+    var _pq: Pointer[LibpqFFI, MutUnsafeUntrackedOrigin]
     """The process-wide FFI table, borrowed once so cell reads cannot fail.
 
     `libpq` is declared `raises` (it may have to load the library), which an
