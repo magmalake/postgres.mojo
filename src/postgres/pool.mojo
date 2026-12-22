@@ -186,10 +186,10 @@ to leave the session alone; not worth it otherwise."""
 # Small time and pthread helpers
 # ===----------------------------------------------------------------------===#
 
-comptime _BlobPtr = Pointer[UInt8, MutUntrackedOrigin]
+comptime _BlobPtr = Pointer[UInt8, MutUnsafeUntrackedOrigin]
 """A `pthread_mutex_t` or `pthread_cond_t`, as `threads.mutex` carries them."""
 
-comptime _TimespecPtr = Pointer[Int64, MutUntrackedOrigin]
+comptime _TimespecPtr = Pointer[Int64, MutUnsafeUntrackedOrigin]
 """A ``struct timespec`` -- ``{ time_t tv_sec; long tv_nsec; }``, two 64-bit
 words on every platform this tin supports."""
 

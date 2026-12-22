@@ -178,7 +178,7 @@ def _cstr_to_string(addr: Int) -> String:
     """
     if addr == 0:
         return String("")
-    var p = Pointer[c_char, MutUntrackedOrigin](unsafe_from_address=addr)
+    var p = Pointer[c_char, MutUnsafeUntrackedOrigin](unsafe_from_address=addr)
     return String(StringSpan(unsafe_from_utf8=CStringSpan(unsafe_from_ptr=p)))
 
 
@@ -1072,7 +1072,9 @@ struct LibpqFFI(Movable):
         var n = Int(self._fn_get_copy_data(conn, Int(out.unsafe_ptr()), 0))
         var addr = out[0]
         if n > 0 and addr != 0:
-            var p = Pointer[UInt8, MutUntrackedOrigin](unsafe_from_address=addr)
+            var p = Pointer[UInt8, MutUnsafeUntrackedOrigin](
+                unsafe_from_address=addr
+            )
             into.reserve(len(into) + n)
             for i in range(n):
                 into.append(p[unsafe_offset=i])
@@ -1136,7 +1138,7 @@ it would be wrapping.
 """
 
 
-def libpq() raises -> ref[MutUntrackedOrigin] LibpqFFI:
+def libpq() raises -> ref[MutUnsafeUntrackedOrigin] LibpqFFI:
     """The process-wide libpq FFI table, borrowed.  Never destroy the referent.
 
     Returns:
