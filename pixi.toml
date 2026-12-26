@@ -94,6 +94,11 @@ bench = ["bench"]
 [package]
 name = "postgres-mojo"
 version = "0.4.6"
+description = "A Mojo PostgreSQL client over libpq via FFI: connections, parameterized statements, typed text-format results, transactions and COPY."
+homepage = "https://magmalake.dev"
+repository = "https://github.com/magmalake/postgres.mojo"
+license = "Apache-2.0"
+license-file = "LICENSE"
 
 [package.build]
 backend = { name = "pixi-build-mojo", version = "0.3.*" }
