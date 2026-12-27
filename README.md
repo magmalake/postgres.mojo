@@ -1,6 +1,6 @@
 # postgres.mojo
 
-[![mojoshelf](https://mojoshelf.org/badge/postgres-mojo.svg)](https://mojoshelf.org/tins/postgres-mojo) [![mojo nightly](https://mojoshelf.org/badge/postgres-mojo/nightly.svg)](https://mojoshelf.org/tins/postgres-mojo)
+[![Mojo Forge](https://img.shields.io/badge/Mojo_Forge-postgres-0ea5e9)](https://prefix.dev/channels/mojo-forge/packages/postgres)
 
 [![CI](https://github.com/magmalake/postgres.mojo/actions/workflows/ci.yml/badge.svg)](https://github.com/magmalake/postgres.mojo/actions/workflows/ci.yml) [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 
@@ -36,20 +36,16 @@ milestones below implement. The design is written up at
 
 ## Install
 
-```sh
-pixi shelf add postgres-mojo
-```
-
-Working with a coding agent? `npx skills add mojoshelf/mojoshelf --skill mojoshelf-consume --yes` teaches it to find and install tins itself — it installs the `shelf` CLI too.
-
-That resolves the tin from [mojoshelf](https://mojoshelf.org) and adds it — along with the tins it depends on — as **pixi git source dependencies**.
-
-From 0.4.6 it is also a prebuilt conda package on [Mojo Forge](https://forge.mojolang.org), named `postgres`, for `osx-arm64` and `linux-64`. It is precompiled, so it needs exactly the Mojo version it was built with (1.3.0 for 0.4.6):
+`postgres` is on [Mojo Forge](https://forge.mojolang.org), prebuilt for macOS (Apple silicon) and Linux (x86-64). It needs exactly Mojo 1.3.0:
 
 ```sh
-pixi workspace channel add https://conda.modular.com/max https://forge.mojolang.org
-pixi add "https://forge.mojolang.org::postgres"
+pixi init app -c conda-forge -c https://conda.modular.com/max -c https://forge.mojolang.org && cd app
+pixi add "mojo-compiler==1.3.0" "https://forge.mojolang.org::postgres"
 ```
+
+[mojoshelf](https://mojoshelf.org) has `postgres-mojo` 0.4.6, which `pixi shelf add postgres-mojo`
+builds from source. Newer versions are only on Mojo Forge. Use one or the other in a project: they install
+the same files.
 
 `libpq` comes from conda-forge as a declared dependency; the conda-forge build
 links OpenSSL, so `sslmode=require` works without anything else installed.
