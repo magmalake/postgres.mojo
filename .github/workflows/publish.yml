@@ -77,7 +77,9 @@ jobs:
               head = f"\n[package.{table}-dependencies]\n"
               before, rest = s.split(head)
               body, sep, after = rest.partition("\n[")
-              body, n = re.subn(r'(?m)^threads-mojo = \{ git = .*\}$', 'threads = "==0.7.6"', body)
+              body, n = re.subn(r'(?m)^threads-mojo = \{ git = .*\}$', 'threads = "==0.8.0"', body)
+              assert n == 1, table
+              body, n = re.subn(r'(?m)^libc = \{ git = .*\}$', 'libc = ">=0.1.3,<0.2"', body)
               assert n == 1, table
               s = before + head + body + sep + after
           s, n = re.subn(r'(?m)^(channels = \[[^\]]*?),?\s*\]', r'\1, "https://forge.mojolang.org"]', s, count=1)
