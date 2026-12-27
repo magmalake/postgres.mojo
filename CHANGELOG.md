@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.7] - 2026-12-26
+
+### Changed
+
+- Calls C through the [`libc`](https://github.com/magmalake/libc.mojo) package. A program that declares the same C functions itself has to use `libc` too: Mojo accepts one signature per function.
+- Pins threads-mojo 0.8.0.
+
 ## [0.4.6] - 2026-12-24
 
 ### Changed

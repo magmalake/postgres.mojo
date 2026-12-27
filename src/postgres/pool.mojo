@@ -145,9 +145,8 @@ on a libpq that was compiled without thread safety, because nothing here --
 or anywhere else -- is safe on one.
 """
 
-from std.ffi import c_int, external_call
+import libc
 from std.memory import ArcPointer, Pointer
-from std.memory.alloc import unsafe_alloc
 from std.time import perf_counter_ns
 
 from threads import CondVar, CondVarRef, Mutex, MutexRef
@@ -188,10 +187,6 @@ to leave the session alone; not worth it otherwise."""
 
 comptime _BlobPtr = Pointer[UInt8, MutUnsafeUntrackedOrigin]
 """A `pthread_mutex_t` or `pthread_cond_t`, as `threads.mutex` carries them."""
-
-comptime _TimespecPtr = Pointer[Int64, MutUnsafeUntrackedOrigin]
-"""A ``struct timespec`` -- ``{ time_t tv_sec; long tv_nsec; }``, two 64-bit
-words on every platform this tin supports."""
 
 comptime _CLOCK_REALTIME: Int32 = 0
 """``CLOCK_REALTIME``.  ``0`` on glibc, musl and macOS alike, and the clock
@@ -234,25 +229,17 @@ def _cond_wait(cond_addr: Int, mutex_addr: Int, timeout_ms: Int):
         CondVarRef.at(cond_addr).wait(MutexRef.at(mutex_addr))
         return
 
-    var ts = unsafe_alloc[Int64](2)
-    var deadline = _TimespecPtr(unsafe_from_address=Int(ts))
-    _ = external_call["clock_gettime", c_int, Int32, _TimespecPtr](
-        _CLOCK_REALTIME, deadline
-    )
+    var deadline = Array[Int64, 2](fill=0)
+    _ = libc.clock_gettime(_CLOCK_REALTIME, deadline.unsafe_ptr())
     # Normalise: tv_nsec has to stay inside [0, 1e9) or the call is EINVAL.
-    var nsec = deadline[unsafe_offset=1] + Int64(timeout_ms) * 1_000_000
-    deadline[unsafe_offset=0] = (
-        deadline[unsafe_offset=0] + nsec // 1_000_000_000
-    )
-    deadline[unsafe_offset=1] = nsec % 1_000_000_000
-    _ = external_call[
-        "pthread_cond_timedwait", c_int, _BlobPtr, _BlobPtr, _TimespecPtr
-    ](
+    var nsec = deadline[1] + Int64(timeout_ms) * 1_000_000
+    deadline[0] += nsec // 1_000_000_000
+    deadline[1] = nsec % 1_000_000_000
+    _ = libc.pthread_cond_timedwait(
         _BlobPtr(unsafe_from_address=cond_addr),
         _BlobPtr(unsafe_from_address=mutex_addr),
-        deadline,
+        deadline.unsafe_ptr(),
     )
-    ts.unsafe_free()
 
 
 # ===----------------------------------------------------------------------===#
