@@ -43,10 +43,6 @@ pixi init app -c conda-forge -c https://conda.modular.com/max -c https://forge.m
 pixi add "mojo-compiler==1.3.0" "https://forge.mojolang.org::postgres"
 ```
 
-[mojoshelf](https://mojoshelf.org) has `postgres-mojo` 0.4.6, which `pixi shelf add postgres-mojo`
-builds from source. Newer versions are only on Mojo Forge. Use one or the other in a project: they install
-the same files.
-
 `libpq` comes from conda-forge as a declared dependency; the conda-forge build
 links OpenSSL, so `sslmode=require` works without anything else installed.
 
